@@ -18,6 +18,9 @@ def _find_ffmpeg():
     mid-session, since this process's PATH was captured at launch and a package manager only
     updates the registry - the running process never sees it without a full restart. Checking
     the common Windows install locations directly sidesteps that timing issue."""
+    override = os.environ.get('FFMPEG_PATH', '').strip()
+    if override and os.path.exists(override):
+        return override
     found = shutil.which('ffmpeg')
     if found:
         return found
