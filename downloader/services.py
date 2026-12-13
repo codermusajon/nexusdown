@@ -31,7 +31,15 @@ def _find_ffmpeg():
             r'%LOCALAPPDATA%\Microsoft\WinGet\Packages\Gyan.FFmpeg_*\ffmpeg-*-full_build\bin\ffmpeg.exe'
         )),
     ]
-    return next((c for c in candidates if os.path.exists(c)), None)
+    found = next((c for c in candidates if os.path.exists(c)), None)
+    if found:
+        return found
+    # Shared hosts have no system ffmpeg; the imageio-ffmpeg wheel ships a static binary.
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
 
 
 # ffmpeg is required to merge a video-only adaptive stream (1080p+) with a
@@ -71,10 +79,16 @@ class YtDlpService:
     # alternate hostname for the same API and happens to be allowlisted there,
     # so pointing at it routes around that restriction. No effect anywhere with
     # unrestricted internet access.
+    #
+    # player_client: yt-dlp's own default client set is kept unless YT_PLAYER_CLIENTS
+    # (comma-separated, e.g. "web,ios,android,mweb") is set. Forcing that list broke
+    # extraction with yt-dlp 2026.x: YouTube's SABR rollout left only storyboard formats,
+    # so every YouTube download failed with "Requested format is not available".
     YOUTUBE_EXTRACTOR_ARGS = {
         'youtube': {
-            'player_client': ['web', 'ios', 'android', 'mweb'],
             'innertube_host': ['youtubei.googleapis.com'],
+            **({'player_client': [c.strip() for c in os.environ['YT_PLAYER_CLIENTS'].split(',') if c.strip()]}
+               if os.environ.get('YT_PLAYER_CLIENTS', '').strip() else {}),
         }
     }
 
@@ -675,11 +689,12 @@ class YtDlpService:
 
 
     @staticmethod
-    def download_media(url, format_id, is_audio, output_dir, max_height=None):
+    def download_media(url, format_id, is_audio, output_dir, max_height=None, extra_opts=None):
         """Download video or audio using yt_dlp to local output directory.
 
         `max_height` caps the video resolution server-side (used to enforce the premium
-        tier), regardless of which format_id the client asked for.
+        tier), regardless of which format_id the client asked for. `extra_opts` is merged
+        into the yt-dlp options (the Telegram bot passes max_filesize).
         """
         if format_id and str(format_id).startswith('ig_fallback'):
             # Directly stream download fallback URLs
@@ -727,6 +742,9 @@ class YtDlpService:
                 # No ffmpeg: use the requested id as-is (already muxed - inspect_url
                 # never offers a video-only id when ffmpeg is unavailable).
                 ydl_opts['format'] = f'{format_id}{cap}/{default_fmt}'
+
+        if extra_opts:
+            ydl_opts.update(extra_opts)
 
         try:
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:

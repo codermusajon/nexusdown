@@ -65,6 +65,7 @@ INSTALLED_APPS = [
     
     # Local apps
     'downloader',
+    'telegram_bot',
 ]
 
 MIDDLEWARE = [
@@ -230,5 +231,27 @@ CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get('CSRF_TRUSTED_ORIGINS'
 # Upload limits: image->PDF conversion accepts multiple files per request.
 DATA_UPLOAD_MAX_MEMORY_SIZE = int(os.environ.get('DATA_UPLOAD_MAX_MEMORY_SIZE', 50 * 1024 * 1024))
 DATA_UPLOAD_MAX_NUMBER_FILES = int(os.environ.get('DATA_UPLOAD_MAX_NUMBER_FILES', 100))
+
+
+# Telegram bot (python manage.py runbot) - see telegram_bot/README.md
+BOT_TOKEN = os.environ.get('BOT_TOKEN', '').strip()
+# Telegram user ids allowed to use /stats, /premium, /setlimit, /broadcast (comma-separated).
+BOT_ADMIN_IDS = {int(x) for x in os.environ.get('BOT_ADMIN_IDS', '').replace(' ', '').split(',') if x.lstrip('-').isdigit()}
+# Optional self-hosted Bot API server (https://github.com/tdlib/telegram-bot-api). The public
+# api.telegram.org lets bots upload at most 50 MB and download at most 20 MB; a local server lifts both to 2 GB.
+TELEGRAM_API_SERVER = os.environ.get('TELEGRAM_API_SERVER', '').strip().rstrip('/')
+BOT_UPLOAD_LIMIT_MB = int(os.environ.get('BOT_UPLOAD_LIMIT_MB', 2000 if TELEGRAM_API_SERVER else 50))
+BOT_FILE_DOWNLOAD_LIMIT_MB = int(os.environ.get('BOT_FILE_DOWNLOAD_LIMIT_MB', 2000 if TELEGRAM_API_SERVER else 20))
+# Downloads/conversions running at the same time across all users (shared hosting has little CPU).
+BOT_MAX_JOBS = int(os.environ.get('BOT_MAX_JOBS', 3))
+BOT_SHAZAM_PER_HOUR = int(os.environ.get('BOT_SHAZAM_PER_HOUR', 30))
+BOT_SUPPORT_USERNAME = os.environ.get('BOT_SUPPORT_USERNAME', '@coder_ismoil')
+BOT_WORK_DIR = DOWNLOADS_DIR / 'bot'
+# Browser download links for what the bot fetched (all formats, including files too big for Telegram).
+# BOT_LINK_DIR must be a folder the web server serves directly as BOT_LINK_BASE_URL. Empty = links off.
+BOT_LINK_DIR = os.environ.get('BOT_LINK_DIR', '').strip()
+BOT_LINK_BASE_URL = os.environ.get('BOT_LINK_BASE_URL', '').strip().rstrip('/')
+BOT_LINK_HOURS = int(os.environ.get('BOT_LINK_HOURS', 12))
+BOT_LINK_MAX_MB = int(os.environ.get('BOT_LINK_MAX_MB', 2000))
 
 
