@@ -71,14 +71,13 @@ class YtDlpService:
     # same as before. ios/android/mweb stay as anonymous fallbacks.
     #
     # innertube_host: yt-dlp's own innertube API calls normally go to
-    # www.youtube.com. Hosts with restricted outbound internet access (e.g.
-    # PythonAnywhere's free tier, which only allows a fixed domain allowlist -
-    # youtube.com isn't on it, but googlevideo.com/googleapis.com are) can't
-    # reach that host at all and fail with a proxy-level connection error before
-    # yt-dlp even gets a chance to run. youtubei.googleapis.com is YouTube's own
-    # alternate hostname for the same API and happens to be allowlisted there,
-    # so pointing at it routes around that restriction. No effect anywhere with
-    # unrestricted internet access.
+    # www.youtube.com, which returns the full adaptive ladder (1080p+). Only override
+    # it on hosts whose outbound access is limited to an allowlist that excludes
+    # youtube.com (e.g. PythonAnywhere's free tier, where googleapis.com is allowed but
+    # youtube.com is not): there, set YT_INNERTUBE_HOST=youtubei.googleapis.com, YouTube's
+    # own alternate hostname for the same API, to route around that restriction. Do NOT
+    # force it on an unrestricted host: YouTube then withholds the adaptive formats and
+    # returns only up to 360p.
     #
     # player_client: yt-dlp's own default client set is kept unless YT_PLAYER_CLIENTS
     # (comma-separated, e.g. "web,ios,android,mweb") is set. Forcing that list broke
@@ -86,7 +85,8 @@ class YtDlpService:
     # so every YouTube download failed with "Requested format is not available".
     YOUTUBE_EXTRACTOR_ARGS = {
         'youtube': {
-            'innertube_host': ['youtubei.googleapis.com'],
+            **({'innertube_host': [os.environ['YT_INNERTUBE_HOST'].strip()]}
+               if os.environ.get('YT_INNERTUBE_HOST', '').strip() else {}),
             **({'player_client': [c.strip() for c in os.environ['YT_PLAYER_CLIENTS'].split(',') if c.strip()]}
                if os.environ.get('YT_PLAYER_CLIENTS', '').strip() else {}),
         }
