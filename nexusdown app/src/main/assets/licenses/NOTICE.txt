@@ -1,0 +1,22 @@
+NexusDown Native v1
+
+NexusDown uses the following Android artifacts (version 0.18.1):
+io.github.junkfood02.youtubedl-android:library
+io.github.junkfood02.youtubedl-android:ffmpeg
+io.github.junkfood02.youtubedl-android:common
+https://github.com/yausername/youtubedl-android
+The project's GPL-3.0 license is included alongside this file.
+
+The native packages include Python, FFmpeg, FFprobe and QuickJS.
+https://www.python.org/psf/license/
+https://ffmpeg.org/legal.html
+https://bellard.org/quickjs/
+
+Bundled yt-dlp nightly 2026.12.13.232732 (official zipimport binary)
+https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/tag/2026.12.13.232732
+SHA-256 f3e5fee658f8ea85835f49b950a9f13afc223ec2d9f73312aaee44e1b1764b19
+https://github.com/yt-dlp/yt-dlp#licensing
+
+AndroidX, Jetpack Compose, Room and Kotlin
+https://source.android.com/license
+https://kotlinlang.org/

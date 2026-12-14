@@ -1,0 +1,19 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NexusDown • Google</title>
+<style>body{background:#0b1021;color:#edf2ff;max-width:410px;margin:15vh auto;padding:22px;font:16px/1.55 system-ui}h1{color:#8cf2d3}strong{font-size:24px;letter-spacing:2px}div{margin-top:30px}</style>
+<h1>NexusDown</h1><p id="message">Google hisobingizni tanlang. Ilovaga qaytish uchun bir martalik kod olasiz.</p>
+<div id="g_id_onload" data-client_id="CLIENT_ID" data-callback="receive" data-auto_prompt="false"></div>
+<div class="g_id_signin" data-type="standard" data-shape="pill"></div>
+<strong></strong>
+<script>
+async function receive({credential}){
+  const p=document.getElementById('message')
+  try{
+    const response=await fetch('/mobile/google/',{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':document.cookie.match(/(?:^|; )csrftoken=([^;]+)/)?.[1]},body:JSON.stringify({credential})})
+    const obj=await response.json()
+    if(!obj.code)throw Error(obj.error)
+    p.textContent='NexusDown ilovasiga qayting va kodni ikki daqiqa ichida kiriting. Uni hech kimga bermang.'
+    document.querySelector('strong').textContent=obj.code
+  }catch(e){p.textContent=e.message}
+}
+</script><script src="https://accounts.google.com/gsi/client" async defer></script></html>

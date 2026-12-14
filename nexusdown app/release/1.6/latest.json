@@ -1,0 +1,11 @@
+{
+  "versionCode": 9,
+  "versionName": "1.6",
+  "notes": "Telegram orqali kirish uchun @nexusdownbot ga /code yuboring. Premium foydalanuvchilar uchun reklama o‘chadi. Bitta hisobdan bir vaqtda bitta qurilmada foydalanish mumkin. Yuklash va konvertatsiya telefonda bajariladi.",
+  "apks": {
+    "arm64-v8a": "https://f0521.55fh.xyz/app/NexusDown-arm64-v8a-release.apk",
+    "armeabi-v7a": "https://f0521.55fh.xyz/app/NexusDown-armeabi-v7a-release.apk",
+    "x86_64": "https://f0521.55fh.xyz/app/NexusDown-x86_64-release.apk",
+    "x86": "https://f0521.55fh.xyz/app/NexusDown-x86-release.apk"
+  }
+}

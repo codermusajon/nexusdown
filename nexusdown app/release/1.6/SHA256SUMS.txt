@@ -1,0 +1,4 @@
+722ccb251411036c75b70bcaa11f562af0ed168d183cc8760718044be61566d1  NexusDown-arm64-v8a-release.apk
+b2389b25db7b9ee4368487867736cbfae6c74c6c0fc1eebacf8ec3a19c079879  NexusDown-armeabi-v7a-release.apk
+48739fec548f99e91dbf7270b0b429ec1a8c59a3875fc817ebf36148cd6b6868  NexusDown-x86_64-release.apk
+540402abe35db674ebef8de1c4b6098a2270776ce3b80354933e0d8c90845812  NexusDown-x86-release.apk

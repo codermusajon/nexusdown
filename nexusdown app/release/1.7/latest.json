@@ -1,0 +1,23 @@
+{
+  "versionCode": 10,
+  "versionName": "1.7",
+  "notes": "Yangilanishlar fonda yuklanadi. Tayyor APK qayta yuklanmaydi. Wi-Fi cheklovi va yuklash holati saqlanadi.",
+  "apks": {
+    "arm64-v8a": "https://f0521.55fh.xyz/app/NexusDown-arm64-v8a-release.apk",
+    "armeabi-v7a": "https://f0521.55fh.xyz/app/NexusDown-armeabi-v7a-release.apk",
+    "x86_64": "https://f0521.55fh.xyz/app/NexusDown-x86_64-release.apk",
+    "x86": "https://f0521.55fh.xyz/app/NexusDown-x86-release.apk"
+  },
+  "sizes": {
+    "arm64-v8a": 87842757,
+    "armeabi-v7a": 81189623,
+    "x86_64": 90834756,
+    "x86": 86430911
+  },
+  "sha256": {
+    "arm64-v8a": "cac36aa00b0d01493d0ae552c113396393ea313dc574e789ce52bb3bcc18e796",
+    "armeabi-v7a": "91ec77b772b6c39c794c19af0e4c9851cfddec3576a54f1cfb842e4f64a0bf4b",
+    "x86_64": "1f2db48bab526a0eaac75f857035fc04a571f2c4909a0d739699a8a52a5df2e9",
+    "x86": "ccdac4feb65278f80f6285d1424207ceb7a83b96dcf0416603e6021fc06313ae"
+  }
+}

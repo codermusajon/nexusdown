@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+__pycache__/
+runtime/
+
+.kotlin/
+legacy-web/runtime/
+*.jks
+*.keystore
+keystore.properties
+.signing/
+
+# Built APK artifacts (served from server, not tracked)
+*.apk

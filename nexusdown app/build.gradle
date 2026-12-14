@@ -1,0 +1,73 @@
+buildscript {
+    dependencies {
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.21'
+        classpath 'org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.21'
+        classpath 'com.google.devtools.ksp:symbol-processing-gradle-plugin:2.3.6'
+    }
+}
+plugins { id 'com.android.application' version '9.1.0' }
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+apply plugin: 'com.google.devtools.ksp'
+
+android {
+    namespace 'uz.nexusdown'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'uz.nexusdown.mobile'
+        minSdk 29
+        targetSdk 36
+        versionCode 10
+        versionName '1.7'
+    }
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86'
+            universalApk true
+        }
+    }
+    buildFeatures { compose true; buildConfig true }
+    packaging {
+        jniLibs { useLegacyPackaging = true; keepDebugSymbols += ['**/*.so'] }
+        resources { excludes += ['META-INF/DEPENDENCIES']; pickFirsts += ['META-INF/LICENSE', 'META-INF/NOTICE'] }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    signingConfigs {
+        production {
+            def props = new Properties()
+            def creds = file('.signing/keystore.properties')
+            if (creds.exists()) {
+                creds.withInputStream { props.load(it) }
+                storeFile file('.signing/release.jks')
+                storePassword props.getProperty('password')
+                keyAlias 'nexusdown'
+                keyPassword props.getProperty('password')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.production
+        }
+    }
+}
+ksp { arg('room.schemaLocation', file('schemas').absolutePath) }
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.10.01')
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-core:1.7.8'
+    implementation 'androidx.activity:activity-compose:1.11.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.9.4'
+    implementation 'androidx.room:room-runtime:2.8.4'
+    ksp 'androidx.room:room-compiler:2.8.4'
+    implementation 'io.github.junkfood02.youtubedl-android:library:0.18.1'
+    implementation 'io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1'
+    implementation 'com.google.android.gms:play-services-ads:24.9.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+}
