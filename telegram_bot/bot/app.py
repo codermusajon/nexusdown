@@ -23,6 +23,7 @@ log = logging.getLogger(__name__)
 
 COMMANDS = [
     BotCommand(command='start', description='Botni ishga tushirish'),
+    BotCommand(command='code', description='Ilovaga kirish kodi'),
     BotCommand(command='help', description='Yordam'),
     BotCommand(command='me', description='Limit va maqomim'),
     BotCommand(command='history', description='Oxirgi yuklashlar'),

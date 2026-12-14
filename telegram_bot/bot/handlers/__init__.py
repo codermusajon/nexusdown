@@ -2,7 +2,7 @@ from aiogram import F, Router
 from aiogram.types import Message
 
 from .. import texts
-from . import admin, common, links, music, pdf
+from . import account, admin, common, links, music, pdf
 
 fallback = Router(name='fallback')
 
@@ -14,4 +14,4 @@ async def unknown(message: Message):
 
 # Order matters: links before PDF (a photo whose caption is a link is a link) and before
 # music (any other text is a song search); the fallback answers whatever is left.
-routers = [admin.router, common.router, links.router, pdf.router, music.router, fallback]
+routers = [account.router, admin.router, common.router, links.router, pdf.router, music.router, fallback]

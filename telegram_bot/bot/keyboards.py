@@ -74,3 +74,11 @@ def pdf_actions():
         [InlineKeyboardButton(text=texts.BTN_PDF_FIT, callback_data='pdf:fit'),
          InlineKeyboardButton(text=texts.BTN_PDF_CLEAR, callback_data='pdf:clear')],
     ])
+
+
+def app_code(refresh=False):
+    button = InlineKeyboardButton(
+        text=texts.BTN_REFRESH_CODE if refresh else texts.BTN_APP_CODE,
+        callback_data='app:refresh' if refresh else 'app:code',
+    )
+    return InlineKeyboardMarkup(inline_keyboard=[[button]])

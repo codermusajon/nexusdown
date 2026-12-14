@@ -8,7 +8,7 @@ from aiogram.types import FSInputFile, Message
 from django.conf import settings
 from django.utils import timezone
 
-from .. import repo, store, texts
+from .. import keyboards, repo, store, texts
 
 router = Router(name='common')
 router.message.filter(F.chat.type == 'private')
@@ -28,15 +28,15 @@ async def start(message: Message):
         cached = await repo.cached_file(key)
         try:
             if cached:
-                await message.answer_photo(cached.file_id, caption=text)
+                await message.answer_photo(cached.file_id, caption=text, reply_markup=keyboards.app_code())
             else:
-                sent = await message.answer_photo(FSInputFile(WELCOME_IMAGE), caption=text)
+                sent = await message.answer_photo(FSInputFile(WELCOME_IMAGE), caption=text, reply_markup=keyboards.app_code())
                 await repo.remember_file(key, sent.photo[-1].file_id, 'photo', 'welcome')
             return
         except TelegramBadRequest:
             if cached:
                 await repo.forget_file(key)
-    await message.answer(text)
+    await message.answer(text, reply_markup=keyboards.app_code())
 
 
 @router.message(Command('help'))
@@ -60,7 +60,7 @@ async def me(message: Message, user):
     await message.answer(texts.ME.format(
         tg_id=user.telegram_id, status=status, used=q['used'],
         limit=q['limit'] if q['limit'] is not None else texts.UNLIMITED,
-        downloads=user.downloads_count, shazam=user.shazam_count))
+        downloads=user.downloads_count, shazam=user.shazam_count), reply_markup=keyboards.app_code())
 
 
 @router.message(Command('history'))

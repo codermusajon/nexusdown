@@ -142,3 +142,14 @@ BTN_DOWNLOAD_MP3 = "⬇️ MP3 yuklab olish"
 BTN_PDF_A4 = "📄 PDF yaratish (A4)"
 BTN_PDF_FIT = "📄 PDF (asl o'lcham)"
 BTN_PDF_CLEAR = "🗑 Tozalash"
+
+BTN_APP_CODE = "📲 Ilova kodi"
+BTN_REFRESH_CODE = "🔄 Kodni yangilash"
+APP_CODE = (
+    "📲 <b>Ilovaga kirish kodi</b>\n\n"
+    "<code>{code}</code>\n"
+    "⏳ 10 daqiqa amal qiladi. Kodni hech kimga bermang.\n\n"
+    "NexusDown ilovasini oching va shu kodni kiriting.\n"
+    '<a href="https://f0521.55fh.xyz/app/">Ilovani yuklab olish</a>'
+)
+APP_CODE_FAILED = "Kodni yaratib bo‘lmadi. Birozdan so‘ng qayta urinib ko‘ring."

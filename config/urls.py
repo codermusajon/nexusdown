@@ -8,6 +8,7 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/app/', include('telegram_bot.api_urls')),
     path('', include('downloader.urls')),
 ]
 
